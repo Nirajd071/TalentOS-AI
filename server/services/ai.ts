@@ -11,13 +11,20 @@ import { stripPIIForAI } from "../middleware/pii-mask";
 // AI CLIENT CONFIGURATIONS
 // ==========================================
 
+const createNimClient = (envVar?: string) =>
+    new OpenAI({
+        baseURL: process.env.NVIDIA_NIM_BASE_URL || "https://integrate.api.nvidia.com/v1",
+        apiKey:
+            (envVar && process.env[envVar]) ||
+            process.env.NVIDIA_NIM_API_KEY ||
+            process.env.OPENAI_API_KEY ||
+            "missing-nvidia-nim-api-key",
+    });
+
 const AI_CONFIGS = {
     // Master Orchestrator - mistral-large-3
     orchestrator: {
-        client: new OpenAI({
-            baseURL: "https://integrate.api.nvidia.com/v1",
-            apiKey: "YOUR_NVIDIA_NIM_API_KEY",
-        }),
+        client: createNimClient("NVIDIA_ORCHESTRATOR_API_KEY"),
         model: "mistralai/mistral-large-3-675b-instruct-2512",
         temperature: 0.15,
         maxTokens: 2048,
@@ -25,10 +32,7 @@ const AI_CONFIGS = {
 
     // Ingest & Extraction - llama-3.1
     extraction: {
-        client: new OpenAI({
-            baseURL: "https://integrate.api.nvidia.com/v1",
-            apiKey: "YOUR_NVIDIA_NIM_API_KEY",
-        }),
+        client: createNimClient("NVIDIA_EXTRACTION_API_KEY"),
         model: "meta/llama-3.1-405b-instruct",
         temperature: 0.2,
         maxTokens: 1024,
@@ -36,10 +40,7 @@ const AI_CONFIGS = {
 
     // RAG Retrieval - deepseek
     rag: {
-        client: new OpenAI({
-            baseURL: "https://integrate.api.nvidia.com/v1",
-            apiKey: "YOUR_NVIDIA_NIM_API_KEY",
-        }),
+        client: createNimClient("NVIDIA_RAG_API_KEY"),
         model: "deepseek-ai/deepseek-v3.1-terminus",
         temperature: 0.2,
         maxTokens: 8192,
@@ -47,10 +48,7 @@ const AI_CONFIGS = {
 
     // Candidate Analysis - qwen3
     candidateAnalysis: {
-        client: new OpenAI({
-            baseURL: "https://integrate.api.nvidia.com/v1",
-            apiKey: "YOUR_NVIDIA_NIM_API_KEY",
-        }),
+        client: createNimClient("NVIDIA_ANALYSIS_API_KEY"),
         model: "qwen/qwen3-235b-a22b",
         temperature: 0.2,
         maxTokens: 8192,
@@ -58,10 +56,7 @@ const AI_CONFIGS = {
 
     // Constraint/Draco - gpt-oss
     constraint: {
-        client: new OpenAI({
-            baseURL: "https://integrate.api.nvidia.com/v1",
-            apiKey: "YOUR_NVIDIA_NIM_API_KEY",
-        }),
+        client: createNimClient("NVIDIA_CONSTRAINT_API_KEY"),
         model: "openai/gpt-oss-120b",
         temperature: 1,
         maxTokens: 4096,
@@ -69,10 +64,7 @@ const AI_CONFIGS = {
 
     // Ranker/DeepEye - qwen-coder
     ranker: {
-        client: new OpenAI({
-            baseURL: "https://integrate.api.nvidia.com/v1",
-            apiKey: "YOUR_NVIDIA_NIM_API_KEY",
-        }),
+        client: createNimClient("NVIDIA_RANKER_API_KEY"),
         model: "qwen/qwen3-coder-480b-a35b-instruct",
         temperature: 0.7,
         maxTokens: 4096,
@@ -80,10 +72,7 @@ const AI_CONFIGS = {
 
     // Voyager/Exploration - devstral
     exploration: {
-        client: new OpenAI({
-            baseURL: "https://integrate.api.nvidia.com/v1",
-            apiKey: "YOUR_NVIDIA_NIM_API_KEY",
-        }),
+        client: createNimClient("NVIDIA_EXPLORATION_API_KEY"),
         model: "mistralai/devstral-2-123b-instruct-2512",
         temperature: 0.15,
         maxTokens: 8192,
@@ -91,10 +80,7 @@ const AI_CONFIGS = {
 
     // Email Generation - qwen-coder
     email: {
-        client: new OpenAI({
-            baseURL: "https://integrate.api.nvidia.com/v1",
-            apiKey: "YOUR_NVIDIA_NIM_API_KEY",
-        }),
+        client: createNimClient("NVIDIA_EMAIL_API_KEY"),
         model: "qwen/qwen3-coder-480b-a35b-instruct",
         temperature: 0.7,
         maxTokens: 4096,
@@ -102,21 +88,15 @@ const AI_CONFIGS = {
 
     // NER/Skills Agent - llama
     skills: {
-        client: new OpenAI({
-            baseURL: "https://integrate.api.nvidia.com/v1",
-            apiKey: "YOUR_NVIDIA_NIM_API_KEY",
-        }),
+        client: createNimClient("NVIDIA_SKILLS_API_KEY"),
         model: "meta/llama-3.1-405b-instruct",
         temperature: 0.2,
         maxTokens: 1024,
     },
 
-    // OCR/Parsing Agent - llama (new key)
+    // OCR/Parsing Agent - llama
     ocr: {
-        client: new OpenAI({
-            baseURL: "https://integrate.api.nvidia.com/v1",
-            apiKey: "YOUR_NVIDIA_NIM_API_KEY",
-        }),
+        client: createNimClient("NVIDIA_OCR_API_KEY"),
         model: "meta/llama-3.1-405b-instruct",
         temperature: 0.2,
         maxTokens: 2048,
@@ -124,10 +104,7 @@ const AI_CONFIGS = {
 
     // RAG Chatbot - mistral-large-3
     chatbot: {
-        client: new OpenAI({
-            baseURL: "https://integrate.api.nvidia.com/v1",
-            apiKey: "YOUR_NVIDIA_NIM_API_KEY",
-        }),
+        client: createNimClient("NVIDIA_CHATBOT_API_KEY"),
         model: "mistralai/mistral-large-3-675b-instruct-2512",
         temperature: 0.15,
         maxTokens: 2048,
@@ -135,10 +112,7 @@ const AI_CONFIGS = {
 
     // Offer Suggestion - uses fast llama for quick suggestions
     offerSuggestion: {
-        client: new OpenAI({
-            baseURL: "https://integrate.api.nvidia.com/v1",
-            apiKey: "YOUR_NVIDIA_NIM_API_KEY",
-        }),
+        client: createNimClient("NVIDIA_OFFER_API_KEY"),
         model: "meta/llama-3.1-405b-instruct",
         temperature: 0.3,
         maxTokens: 512,
@@ -146,10 +120,7 @@ const AI_CONFIGS = {
 
     // Fast Kit Generation - nemotron-nano (small, fast model)
     kitGeneration: {
-        client: new OpenAI({
-            baseURL: "https://integrate.api.nvidia.com/v1",
-            apiKey: "YOUR_NVIDIA_NIM_API_KEY",
-        }),
+        client: createNimClient("NVIDIA_KIT_API_KEY"),
         model: "nvidia/nemotron-3-nano-30b-a3b",
         temperature: 0.7,
         maxTokens: 4096,

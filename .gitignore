@@ -9,5 +9,5 @@ vite.config.ts.*
 .env.local
 .env.*.local
 .venv/
-.env.examplegoogle-cloud-sdk/
+google-cloud-sdk/
 uploads/

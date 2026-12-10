@@ -280,7 +280,6 @@ Additionally, `server/services/candidate-scoring.ts` and `server/routes/api.ts` 
 ```text
 TalentOS-AI/
 ├── .env.example                 # Environment variable template
-├── .replit                      # Replit deployment configuration
 ├── ARCHITECTURE.md              # Architecture overview and Mermaid diagrams
 ├── Dockerfile                   # Multi-stage Node 20 Alpine production image
 ├── PROJECT_REPORT.md            # Academic & engineering project report
