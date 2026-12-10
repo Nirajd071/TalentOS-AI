@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="logo.png" alt="Talent-Nexus / TalentOS Logo" width="132" />
+<img src="logo.png" alt="TalentOS-AI Logo" width="132" />
 
-# Talent-Nexus (TalentOS / HireSphere)
+# TalentOS-AI (TalentOS Hiring Suite)
 
 **Full-Stack AI-Powered Talent Acquisition, Assessment, and Workforce Readiness Platform**
 
@@ -117,8 +117,8 @@ flowchart TB
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/Nirajd071/Talent-Nexus.git
-cd Talent-Nexus
+git clone https://github.com/Nirajd071/TalentOS-AI.git
+cd TalentOS-AI
 
 # 2. Install Node.js dependencies
 npm install
@@ -278,7 +278,7 @@ Additionally, `server/services/candidate-scoring.ts` and `server/routes/api.ts` 
 <summary><b>🗂️ Expand Full Directory Tree</b></summary>
 
 ```text
-Talent-Nexus/
+TalentOS-AI/
 ├── .env.example                 # Environment variable template
 ├── .replit                      # Replit deployment configuration
 ├── ARCHITECTURE.md              # Architecture overview and Mermaid diagrams

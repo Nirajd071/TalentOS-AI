@@ -3,10 +3,10 @@
 
 ---
 
-**Project Name:** TalentOS (Talent-Nexus)  
+**Project Name:** TalentOS-AI (TalentOS)  
 **Team Name:** Team TalentOS  
 **Submission Date:** December 2024  
-**Repository:** https://github.com/Nirajd071/Talent-Nexus
+**Repository:** https://github.com/Nirajd071/TalentOS-AI
 
 ### Team Members
 
@@ -486,8 +486,8 @@ GMAIL_APP_PASSWORD=your-app-password
 
 ### Run Project
 ```bash
-git clone https://github.com/Nirajd071/Talent-Nexus.git
-cd Talent-Nexus
+git clone https://github.com/Nirajd071/TalentOS-AI.git
+cd TalentOS-AI
 npm install
 npm run dev
 ```
